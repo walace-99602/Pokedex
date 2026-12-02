@@ -181,7 +181,7 @@ kanto_pokedex = [
     (150, "Mewtwo", 2, 122, ["Psychic", "none"]),
 ]
 
-number_to_find = 135
+number_to_find = int(input("Enter a Pokemon's number: "))
 
 # searches list and displays any pokemon with missing entries
 for index, entry in enumerate(kanto_pokedex):
