@@ -1,0 +1,197 @@
+
+
+
+
+from unittest import result
+
+
+def binary_search_pokedex(pokedex, target_number):
+    left = 0
+    right = len(pokedex) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+        current_number, current_name, height, weight, types  = pokedex[mid]
+        type_1 = types[0]
+        type_2 = types[1] if len(types) > 1 and types[1].lower() != "none" else None #allows pokemon with only 1 type to still display
+
+        if current_number == target_number:
+            return current_name
+        elif current_number < target_number:
+            left = mid + 1
+        else:
+            right = mid - 1
+
+    return None
+
+
+
+# Kanto Pokédex (FireRed & LeafGreen) - First 150 Pokemon
+# height in meters, weight in kilograms, type 1 and type 2
+kanto_pokedex = [
+    (1, "Bulbasaur", 0.7, 6.9, ["Grass", "Poison"]),
+    (2, "Ivysaur", 1, 13, ["Grass", "Poison"]),
+    (3, "Venusaur", 2, 100, ["Grass", "Poison"]),
+    (4, "Charmander", 0.6, 8.5, ["Fire", "none"]),
+    (5, "Charmeleon", 1.1, 19, ["Fire", "none"]),
+    (6, "Charizard", 1.7, 90.5, ["Fire", "Flying"]),
+    (7, "Squirtle", 0.5, 9, ["Water", "none"]),
+    (8, "Wartortle", 1, 22.5, ["Water", "none"]),
+    (9, "Blastoise", 1.6, 85.5, ["Water", "none"]),
+    (10, "Caterpie", 0.3, 2.9, ["Bug", "none"]),
+    (11, "Metapod", 0.7, 9.9, ["Bug", "none"]),
+    (12, "Butterfree", 1.1, 32, ["Bug", "Flying"]),
+    (13, "Weedle", 0.3, 3.2, ["Bug", "Poison"]),
+    (14, "Kakuna", 0.6, 10, ["Bug", "Poison"]),
+    (15, "Beedrill", 1, 29.5, ["Bug", "Poison"]),
+    (16, "Pidgey", 0.3, 1.8, ["Normal", "Flying"]),
+    (17, "Pidgeotto", 1.1, 30, ["Normal", "Flying"]),
+    (18, "Pidgeot", 1.5, 39.5, ["Normal", "Flying"]),
+    (19, "Rattata", 0.3, 3.5, ["Normal", "none"]),
+    (20, "Raticate", 0.7, 18.5, ["Normal", "none"]),
+    (21, "Spearow", 0.3, 2, ["Normal", "Flying"]),
+    (22, "Fearow", 1.2, 38, ["Normal", "Flying"]),
+    (23, "Ekans", 2, 6.9, ["Poison", "none"]),
+    (24, "Arbok", 3.5, 65, ["Poison", "none"]),
+    (25, "Pikachu", 0.4, 6, ["Electric", "none"]),
+    (26, "Raichu", 0.8, 30, ["Electric", "none"]),
+    (27, "Sandshrew", 0.6, 12, ["Ground", "none"]),
+    (28, "Sandslash", 1, 29.5, ["Ground", "none"]),
+    (29, "Nidoran♀", 0.4, 7, ["Poison", "none"]),
+    (30, "Nidorina", 0.8, 20, ["Poison", "none"]),
+    (31, "Nidoqueen", 1.3, 60, ["Poison", "Ground"]),
+    (32, "Nidoran♂", 0.5, 9, ["Poison", "none"]),
+    (33, "Nidorino", 0.9, 19.5, ["Poison", "none"]),
+    (34, "Nidoking", 1.4, 62, ["Poison", "Ground"]),
+    (35, "Clefairy", 0.6, 7.5, ["Fairy", "none"]),
+    (36, "Clefable", 1.3, 40, ["Fairy", "none"]),
+    (37, "Vulpix", 0.6, 9.9, ["Fire", "none"]),
+    (38, "Ninetales", 1.1, 19.9, ["Fire", "none"]),
+    (39, "Jigglypuff", 0.5, 5.5, ["Normal", "Fairy"]),
+    (40, "Wigglytuff", 1, 12, ["Normal", "Fairy"]),
+    (41, "Zubat", 0.8, 7.5, ["Poison", "Flying"]),
+    (42, "Golbat", 1.6, 55, ["Poison", "Flying"]),
+    (43, "Oddish", 0.5, 5.4, ["Grass", "Poison"]),
+    (44, "Gloom", 0.8, 8.6, ["Grass", "Poison"]),
+    (45, "Vileplume", 1.2, 18.6, ["Grass", "Poison"]),
+    (46, "Paras", 0.3, 5.4, ["Bug", "Grass"]),
+    (47, "Parasect", 1, 29.5, ["Bug", "Grass"]),
+    (48, "Venonat", 1, 30, ["Bug", "Poison"]),
+    (49, "Venomoth", 1.5, 12.5, ["Bug", "Poison"]),
+    (50, "Diglett", 0.2, 0.8, ["Ground", "none"]),
+    (51, "Dugtrio", 0.7, 33.3, ["Ground", "none"]),
+    (52, "Meowth", 0.4, 4.2, ["Normal", "none"]),
+    (53, "Persian", 1, 32, ["Normal", "none"]),
+    (54, "Psyduck", 0.8, 19.6, ["Water", "none"]),
+    (55, "Golduck", 1.7, 76.6, ["Water", "none"]),
+    (56, "Mankey", 0.5, 28, ["Fighting", "none"]),
+    (57, "Primeape", 1, 32, ["Fighting", "none"]),
+    (58, "Growlithe", 0.7, 19, ["Fire", "none"]),
+    (59, "Arcanine", 1.9, 155, ["Fire", "none"]),
+    (60, "Poliwag", 0.6, 12.4, ["Water", "none"]),
+    (61, "Poliwhirl", 1, 20, ["Water", "none"]),
+    (62, "Poliwrath", 1.3, 54, ["Water", "Fighting"]),
+    (63, "Abra", 0.9, 19.5, ["Psychic", "none"]),
+    (64, "Kadabra", 1.3, 56.5, ["Psychic", "none"]),
+    (65, "Alakazam", 1.5, 48, ["Psychic", "none"]),
+    (66, "Machop", 0.8, 19.5, ["Fighting", "none"]),
+    (67, "Machoke", 1.5, 70.5, ["Fighting", "none"]),
+    (68, "Machamp", 1.6, 130, ["Fighting", "none"]),
+    (69, "Bellsprout", 0.7, 4, ["Grass", "Poison"]),
+    (70, "Weepinbell", 1, 6.4, ["Grass", "Poison"]),
+    (71, "Victreebel", 1.7, 15.5, ["Grass", "Poison"]),
+    (72, "Tentacool", 0.9, 45.5, ["Water", "Poison"]),
+    (73, "Tentacruel", 1.6, 55, ["Water", "Poison"]),
+    (74, "Geodude", 0.4, 20, ["Rock", "Ground"]),
+    (75, "Graveler", 1, 105, ["Rock", "Ground"]),
+    (76, "Golem", 1.4, 300, ["Rock", "Ground"]),
+    (77, "Ponyta", 1, 30, ["Fire", "none"]),
+    (78, "Rapidash", 1.7, 95, ["Fire", "none"]),
+    (79, "Slowpoke", 1.2, 36, ["Water", "Psychic"]),
+    (80, "Slowbro", 1.6, 78.5, ["Water", "Psychic"]),
+    (81, "Magnemite", 0.3, 6, ["Electric", "Steel"]),
+    (82, "Magneton", 1, 60, ["Electric", "Steel"]),
+    (83, "Farfetch'd", 0.8, 15, ["Normal", "Flying"]),
+    (84, "Doduo", 1.4, 39.2, ["Normal", "Flying"]),
+    (85, "Dodrio", 1.8, 85.2, ["Normal", "Flying"]),
+    (86, "Seel", 1.1, 90, ["Water", "none"]),
+    (87, "Dewgong", 1.7, 120, ["Water", "Ice"]),
+    (88, "Grimer", 0.9, 30, ["Poison", "none"]),
+    (89, "Muk", 1.2, 30, ["Poison", "none"]),
+    (90, "Shellder", 0.3, 4, ["Water", "none"]),
+    (91, "Cloyster", 1.5, 132.5, ["Water", "Ice"]),
+    (92, "Gastly", 1.3, 0.1, ["Ghost", "Poison"]),
+    (93, "Haunter", 1.6, 0.1, ["Ghost", "Poison"]),
+    (94, "Gengar", 1.5, 40.5, ["Ghost", "Poison"]),
+    (95, "Onix", 8.8, 210, ["Rock", "Ground"]),
+    (96, "Drowzee", 1, 32.4, ["Psychic", "none"]),
+    (97, "Hypno", 1.6, 75.6, ["Psychic", "none"]),
+    (98, "Krabby", 0.4, 6.5, ["Water", "none"]),
+    (99, "Kingler", 1.3, 60, ["Water", "none"]),
+    (100, "Voltorb", 0.5, 10.4, ["Electric", "none"]),
+    (101, "Electrode", 1.2, 66.6, ["Electric", "none"]),
+    (102, "Exeggcute", 0.4, 2.5, ["Grass", "Psychic"]),
+    (103, "Exeggutor", 2, 120, ["Grass", "Psychic"]),
+    (104, "Cubone", 0.4, 6.5, ["Ground", "none"]),
+    (105, "Marowak", 1, 45, ["Ground", "none"]),
+    (106, "Hitmonlee", 1.5, 49.8, ["Fighting", "none"]),
+    (107, "Hitmonchan", 1.4, 50.2, ["Fighting", "none"]),
+    (108, "Lickitung", 1.2, 65.5, ["Normal", "none"]),
+    (109, "Koffing", 0.6, 1, ["Poison", "none"]),
+    (110, "Weezing", 1.2, 9.5, ["Poison", "none"]),
+    (111, "Rhyhorn", 1, 115, ["Ground", "Rock"]),
+    (112, "Rhydon", 1.9, 120, ["Ground", "Rock"]),
+    (113, "Chansey", 1.1, 34.6, ["Normal", "none"]),
+    (114, "Tangela", 1, 35, ["Grass", "none"]),
+    (115, "Kangaskhan", 2.2, 80, ["Normal", "none"]),
+    (116, "Horsea", 0.4, 8, ["Water", "none"]),
+    (117, "Seadra", 1.2, 25, ["Water", "none"]),
+    (118, "Goldeen", 0.6, 15, ["Water", "none"]),
+    (119, "Seaking", 1.3, 39, ["Water", "none"]),
+    (120, "Staryu", 0.8, 34.5, ["Water", "none"]),
+    (121, "Starmie", 1.1, 80, ["Water", "Psychic"]),
+    (122, "Mr. Mime", 1.3, 54.5, ["Psychic", "Fairy"]),
+    (123, "Scyther", 1.5, 56, ["Bug", "Flying"]),
+    (124, "Jynx", 1.4, 40.6, ["Ice", "Psychic"]),
+    (125, "Electabuzz", 1.1, 30, ["Electric", "none"]),
+    (126, "Magmar", 1.3, 44.5, ["Fire", "none"]),
+    (127, "Pinsir", 1.5, 55, ["Bug", "none"]),
+    (128, "Tauros", 1.4, 88.4, ["Normal", "none"]),
+    (129, "Magikarp", 0.9, 10, ["Water", "none"]),
+    (130, "Gyarados", 6.5, 235, ["Water", "Flying"]),
+    (131, "Lapras", 2.5, 220, ["Water", "Ice"]),
+    (132, "Ditto", 0.3, 4, ["Normal", "none"]),
+    (133, "Eevee", 0.3, 6.5, ["Normal", "none"]),
+    (134, "Vaporeon", 1, 29, ["Water", "none"]),
+    (135, "Jolteon", 0.8, 24.5, ["Electric", "none"]),
+    (136, "Flareon", 0.9, 25, ["Fire", "none"]),
+    (137, "Porygon", 0.8, 36.5, ["Normal", "none"]),
+    (138, "Omanyte", 0.5, 7.5, ["Rock", "Water"]),
+    (139, "Omastar", 1, 35, ["Rock", "Water"]),
+    (140, "Kabuto", 0.5, 11.5, ["Rock", "Water"]),
+    (141, "Kabutops", 1.3, 40.5, ["Rock", "Water"]),
+    (142, "Aerodactyl", 1.8, 59, ["Rock", "Flying"]),
+    (143, "Snorlax", 2.1, 460, ["Normal", "none"]),
+    (144, "Articuno", 1.7, 55.4, ["Ice", "Flying"]),
+    (145, "Zapdos", 1.6, 52.6, ["Electric", "Flying"]),
+    (146, "Moltres", 2, 60, ["Fire", "Flying"]),
+    (147, "Dratini", 1.8, 3.3, ["Dragon", "none"]),
+    (148, "Dragonair", 4, 16.5, ["Dragon", "none"]),
+    (149, "Dragonite", 2.2, 210, ["Dragon", "Flying"]),
+    (150, "Mewtwo", 2, 122, ["Psychic", "none"]),
+]
+
+number_to_find = 135
+
+# searches list and displays any pokemon with missing entries
+for index, entry in enumerate(kanto_pokedex):
+    if len(entry) != 5:
+        print(f"Index {index} has {len(entry)} items: {entry}")
+
+
+result = binary_search_pokedex(kanto_pokedex, number_to_find)
+#finds Pokemon by number and displays their name
+if result:
+    print(f"#{number_to_find:03d}: {result}")
+else:
+    print(f"Pokedex #{number_to_find:03d} not found.")
